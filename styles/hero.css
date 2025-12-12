@@ -1,8 +1,12 @@
 section.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   max-width: 80rem;
   width: 100%;
   padding: 2.5rem 2rem;
   margin-inline: auto;
+  overflow: hidden;
 
   & h1 {
     max-width: 40rem;
@@ -32,7 +36,7 @@ section.hero {
   h1 span {
     display: block;
 
-    animation: slideUp 5.3s infinite ease-in;
+    animation: slideUp 5.3s 2.5s infinite ease;
   }
 
   /* buttons */
@@ -76,6 +80,61 @@ section.hero {
         ;
     }
   }
+
+  /* patins */
+  &>div:last-child {
+    display: block;
+    width: 100%;
+    max-width: 30.5rem;
+    height: 30.5rem;
+    
+    & .content {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    & img {
+      position: absolute;
+      width: 100%;
+    }
+
+    & img[src*="ellipse"] {
+      width: 98%;
+      top: 3%;
+      left: 3%;
+
+      transform: translateX(200%);
+      animation: slideIn 2.5s 200ms ease forwards;
+    }
+
+    & img[src*="patins"] {
+      z-index: 1;
+
+      transform: translateX(200%);
+      animation: slideIn 2.5s ease forwards;
+    }
+
+    & img[src*="stars-1"] {
+      max-width: 5.5rem;
+      top: 27%;
+      left: 4%;
+      z-index: 0;
+
+      opacity: 0;
+      transform: translateX(900%);
+      animation: slideIn 2.5s 150ms ease forwards, appear 800ms ease forwards;
+    }
+
+    & img[src*="stars-2"] {
+      max-width: 2.5rem;
+      right: -4%;
+      bottom: 35%;
+
+      transform: translateX(400%);
+      animation: slideIn 1.2s 800ms ease forwards;
+    }
+  }
 }
 
 @keyframes slideUp {
@@ -85,19 +144,19 @@ section.hero {
   }
 
   /* divertida in*/
-  23% {
+  25% {
     transform: translateY(calc(-5rem - 1.5rem));
   }
 
-  25% {
+  27% {
     transform: translateY(calc(-5rem + 1rem));
   }
 
-  27% {
+  29% {
     transform: translateY(calc(-5rem - .5rem));
   }
 
-  29% {
+  30% {
     transform: translateY(calc(-5rem + .5rem));
   }
 
@@ -115,19 +174,19 @@ section.hero {
   }
 
   /* saudável in */
-  56% {
+  58% {
     transform: translateY(calc(-10rem - 1.5rem));
   }
 
-  58% {
+  60% {
     transform: translateY(calc(-10rem + 1rem));
   }
 
-  60% {
+  62% {
     transform: translateY(calc(-10rem - .5rem));
   }
 
-  62% {
+  63% {
     transform: translateY(calc(-10rem + .5rem));
   }
 
@@ -145,23 +204,23 @@ section.hero {
   }
 
   /* radical in */
-  89% {
+  92% {
     transform: translateY(calc(-15rem - 1.5rem));
   }
 
-  91% {
+  94% {
     transform: translateY(calc(-15rem + 1rem));
   }
 
-  93% {
+  96% {
     transform: translateY(calc(-15rem - .5rem));
   }
 
-  95% {
+  97% {
     transform: translateY(calc(-15rem + .5rem));
   }
 
-  97% {
+  98% {
     transform: translateY(calc(-15rem - .05rem));
   }
 
@@ -171,5 +230,20 @@ section.hero {
 
   100% {
     transform: translateY(-15rem);
+  }
+}
+
+@keyframes slideIn {
+  50% {
+    transform: translateX(-20px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes appear {
+  to {
+    opacity: 1;
   }
 }
